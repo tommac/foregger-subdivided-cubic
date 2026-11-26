@@ -1,0 +1,10 @@
+$ python3 anc/verify.py
+sparse permanent agrees with Ryser's formula on 200 random matrices
+K33      q=3 n=12 perfect matchings of H=  6  2^(n-1)*bound=1.4798  min per/bound over the points=1.0000
+Q3       q=4 n=16 perfect matchings of H=  9  2^(n-1)*bound=1.5590  min per/bound over the points=1.1250
+C10      q=5 n=20 perfect matchings of H= 13  2^(n-1)*bound=1.6424  min per/bound over the points=1.2188
+Heawood  q=7 n=28 perfect matchings of H= 24  2^(n-1)*bound=1.8228  min per/bound over the points=1.2656
+K33      support: 27 entries = 2n+3, fully indecomposable, and removing any one entry destroys that (nearly decomposable)
+Q3       support: 36 entries = 2n+4, fully indecomposable, and removing any one entry destroys that (nearly decomposable)
+2^18 - 3^11 = 84997 > 0; each step q -> q+1 multiplies the floor by 256/243
+all checks passed

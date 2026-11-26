@@ -1,0 +1,329 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\cp}{cap}
+
+\title[Subdivided cubic graphs]{Foregger's inequality holds with an exponential\\
+margin on subdivided cubic graphs}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{15A15, 15B51, 05C70}
+\keywords{permanent, doubly stochastic matrix, nearly decomposable matrix,
+Foregger's inequality, Gurvits's capacity bound, perfect matchings}
+
+\begin{document}
+
+\begin{abstract}
+A nearly decomposable doubly stochastic matrix $A$ of order $n$ satisfies
+$\per A\ge2^{1-n}$. This is Foregger's inequality, proved by Lavi in 2026;
+equality holds for $\frac12(I+C_n)$, whose support is a single cycle. How much
+room is there on supports that are far from a cycle? Take a connected simple
+cubic bipartite graph $H$ on $2q$ vertices and replace each edge by a path of
+length three. The result is a nearly decomposable support of order $n=4q$, and
+we show that every doubly stochastic matrix on it satisfies
+\[
+  2^{n-1}\per A\ \ge\ \tfrac{81}{64}\bigl(\tfrac{256}{243}\bigr)^{q},
+\]
+so Foregger's bound holds with a margin that grows exponentially in $n$. The
+constant is sharp: the bound is attained for $H=K_{3,3}$, where the minimum
+permanent is $128/3^{11}$, and at the barycentre of the face it is exactly
+Voorhoeve's lower bound for the number of perfect matchings of $H$. The rate
+alone follows from the inequality $\per A\ge\prod(1-a_{ij})^{1-a_{ij}}$ of
+Schrijver and Gurvits, but with the constant $\frac12$, which leaves it below
+Foregger's bound for $q\le13$. The proof reduces the permanent to a $q\times q$
+matrix and applies Gurvits's capacity inequality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A nonnegative matrix of order $n\ge2$ is \emph{fully indecomposable} if it has
+no $p\times(n-p)$ zero submatrix with $1\le p\le n-1$, and \emph{nearly
+decomposable} if it is fully indecomposable and stops being so whenever one of
+its positive entries is replaced by $0$. Foregger~\cite{Foregger} conjectured in
+1980 that every nearly decomposable doubly stochastic matrix $A$ of order $n$
+satisfies
+\begin{equation}\label{eq:foregger}
+  \rho_n(A):=2^{n-1}\per A\ \ge\ 1,
+\end{equation}
+with equality only for the matrices $P\cdot\frac12(I+C_n)\cdot Q$, where $C_n$
+is the permutation matrix of an $n$-cycle and $P,Q$ are permutation matrices.
+Lavi~\cite{Lavi} proved this in 2026.
+
+A nearly decomposable matrix of order $n\ge3$ has between $2n$ and $3n-3$
+positive entries~\cite{Minc}, and the extremal matrices have exactly $2n$. It
+is natural to ask how large $\rho_n$ must be on supports with more entries and
+more structure than a cycle. (Near decomposability matters here: a fully
+indecomposable doubly stochastic matrix with $2n+3$ positive entries can have
+$\rho_n<1$~\cite{Sparsity}.) This note answers the question for one natural
+family of supports, on which the margin in~\eqref{eq:foregger} turns out to be
+exponential.
+
+Let $H$ be a bipartite graph with sides $U$ and $V$. Its \emph{length-three
+subdivision} $H^{(3)}$ is obtained by replacing every edge $e=uv$, with $u\in
+U$ and $v\in V$, by a path
+\[
+  u\;-\;c_e\;-\;r_e\;-\;v
+\]
+through two new vertices. It is bipartite, with rows $U\cup\{r_e\}$ and
+columns $V\cup\{c_e\}$. We regard it as a zero pattern: a matrix $A$
+\emph{lies on} $H^{(3)}$ if its rows are indexed by $U\cup\{r_e\}$, its columns
+by $V\cup\{c_e\}$, and $A_{xy}=0$ unless $xy$ is an edge of $H^{(3)}$.
+
+\begin{theorem}\label{thm:main}
+Let $H$ be a connected simple cubic bipartite graph with $q$ vertices on each
+side. Then $H^{(3)}$ is the support of a nearly decomposable matrix of order
+$n=4q$ with $9q=2n+q$ positive entries, and every doubly stochastic matrix $A$
+lying on $H^{(3)}$ satisfies
+\begin{equation}\label{eq:main}
+  \per A\ \ge\ \frac{2^{4q-5}}{3^{5q-4}},\qquad\text{that is,}\qquad
+  \rho_n(A)\ \ge\ \frac{2^{8q-6}}{3^{5q-4}}=\frac{81}{64}\Bigl(\frac{256}{243}\Bigr)^{q}.
+\end{equation}
+For $H=K_{3,3}$ equality holds, at the matrix whose positive entries along each
+path are $\frac13,\frac23,\frac13$.
+\end{theorem}
+
+The smallest case is $H=K_{3,3}$, with $n=12$ and $27=2n+3$ positive entries,
+where $\rho_{12}\ge2^{18}/3^{11}=1.4798\ldots$. Increasing $q$ by one
+multiplies the bound by $256/243$, so for instance $\rho_{16}\ge1.55$ when $H$
+is the cube $Q_3$ and $\rho_{28}\ge1.82$ when $H$ is the Heawood graph.
+
+\section{The face}
+
+\begin{lemma}\label{lem:face}
+Let $H$ be as in Theorem~\ref{thm:main}, with edge set $E$.
+\begin{enumerate}
+\item[(a)] A doubly stochastic matrix $A$ lies on $H^{(3)}$ if and only if there
+are numbers $t_e\in[0,1]$, $e\in E$, with $\sum_{e\ni x}t_e=1$ for every vertex
+$x$ of $H$, such that the entries of $A$ along the path replacing $e$ are
+$A_{u c_e}=t_e$, $A_{r_e c_e}=1-t_e$ and $A_{r_e v}=t_e$.
+\item[(b)] For such $A$,
+\begin{equation}\label{eq:expand}
+  \per A\ =\ \sum_{M}\ \prod_{e\in M}t_e^2\prod_{e\notin M}(1-t_e),
+\end{equation}
+where $M$ runs over the perfect matchings of $H$.
+\item[(c)] $H^{(3)}$ is fully indecomposable and nearly decomposable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Row $r_e$ has its only positive entries in columns $c_e$ and $v$, and
+column $c_e$ has its only positive entries in rows $u$ and $r_e$. Put
+$t_e=A_{uc_e}$; the column sum of $c_e$ gives $A_{r_ec_e}=1-t_e$, and then the
+row sum of $r_e$ gives $A_{r_ev}=t_e$. The row sum of $u$ and the column sum
+of $v$ are $\sum_{e\ni u}t_e$ and $\sum_{e\ni v}t_e$. Conversely, these entries
+define a doubly stochastic matrix.
+
+(b) Let $\sigma$ be a perfect matching of $H^{(3)}$, and let $M$ be the set of
+edges $e=uv$ of $H$ for which $\sigma$ matches $u$ with $c_e$. Every $u\in U$
+is matched with exactly one $c_e$, since these are its only neighbours. If
+$e\in M$, then $r_e$ cannot take $c_e$ and must take $v$; if $e\notin M$, then
+$c_e$ can only be matched with $r_e$. So every $v\in V$ is matched with $r_e$
+for exactly one $e\ni v$, namely the edge of $M$ at $v$, and $M$ is a perfect
+matching of $H$. Conversely each perfect matching $M$ of $H$ determines
+$\sigma$ in this way, and the product of the entries of $A$ along $\sigma$ is
+the term of~\eqref{eq:expand} for $M$.
+
+(c) We use the fact that a $(0,1)$-matrix of order at least $2$ is fully
+indecomposable if and only if its bipartite graph is connected and every edge
+lies in a perfect matching (see~\cite[Section~4.2]{BrualdiRyser}). $H^{(3)}$ is
+connected because $H$ is. By K\H{o}nig's theorem the edges of the cubic
+bipartite graph $H$ split into three perfect matchings, so every edge $e$ of
+$H$ lies in a perfect matching of $H$ and also avoids one. By (b), the first
+gives a perfect matching of $H^{(3)}$ through the two outer edges $uc_e$ and
+$r_ev$, and the second one through the middle edge $c_er_e$. So $H^{(3)}$ is
+fully indecomposable.
+
+Now delete one edge of $H^{(3)}$. If it is $uc_e$, then $c_e$ must be matched
+with $r_e$, so $r_ev$ lies in no perfect matching. If it is $r_ev$, then $r_e$
+must be matched with $c_e$, so $uc_e$ lies in no perfect matching. If it is
+$c_er_e$, then $c_e$ must be matched with $u$, so for another edge $f\ni u$ of
+$H$ the edge $uc_f$ lies in no perfect matching. In each case the result is not
+fully indecomposable. So $H^{(3)}$ is nearly decomposable. It has $4q$ rows and
+$3\cdot3q=9q$ edges.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We use Gurvits's capacity inequality~\cite{Gurvits} in the form given by
+Laurent and Schrijver~\cite[Corollary~1a]{LaurentSchrijver}. For a nonnegative
+$m\times m$ matrix $Y$ let
+\[
+  p_Y(x)=\prod_{i=1}^m\sum_{j=1}^m Y_{ij}x_j,
+  \qquad
+  \cp(p_Y)=\inf\Bigl\{p_Y(x):x\in\mathbb R_{>0}^m,\ \textstyle\prod_jx_j=1\Bigr\}.
+\]
+If $\lambda_j$ is the number of nonzero entries in column $j$, then
+\begin{equation}\label{eq:gurvits}
+  \per Y\ \ge\ \cp(p_Y)\prod_{j=1}^m g\bigl(\min\{j,\lambda_j\}\bigr),
+  \qquad g(k)=\Bigl(\frac{k-1}{k}\Bigr)^{k-1},
+\end{equation}
+with $g(1)=1$, $g(2)=\frac12$ and $g(3)=\frac49$. The columns may be taken in
+any order, since permuting them changes neither $\per Y$ nor $\cp(p_Y)$.
+
+Let $A$ lie on $H^{(3)}$, with parameters $t_e$ as in Lemma~\ref{lem:face}(a),
+and suppose first that $0<t_e<1$ for every $e$. Define the $q\times q$ matrix
+$Y$, with rows indexed by $U$ and columns by $V$, by
+\[
+  Y_{uv}=\frac{t_e^2}{1-t_e}\quad\text{if $e=uv\in E$},\qquad Y_{uv}=0
+  \quad\text{otherwise}.
+\]
+Factoring $\prod_e(1-t_e)$ out of~\eqref{eq:expand} gives
+\begin{equation}\label{eq:reduce}
+  \per A=\prod_{e\in E}(1-t_e)\cdot\per Y.
+\end{equation}
+Every column of $Y$ has exactly three nonzero entries, so~\eqref{eq:gurvits}
+gives
+\[
+  \per Y\ \ge\ g(1)\,g(2)\,g(3)^{q-2}\cp(p_Y)=\frac12\Bigl(\frac49\Bigr)^{q-2}\cp(p_Y).
+\]
+To bound the capacity, apply the weighted arithmetic--geometric mean inequality
+at each $u\in U$, with the weights $t_e$, $e\ni u$, which sum to $1$:
+\[
+  \sum_{e=uv\ni u}Y_{uv}x_v=\sum_{e=uv\ni u}t_e\,\frac{Y_{uv}x_v}{t_e}
+  \ \ge\ \prod_{e=uv\ni u}\Bigl(\frac{Y_{uv}x_v}{t_e}\Bigr)^{t_e}.
+\]
+Multiplying over $u$, and using $\sum_{e\ni v}t_e=1$ for each $v\in V$, gives
+\[
+  p_Y(x)\ \ge\ \prod_{e=uv\in E}\Bigl(\frac{Y_{uv}}{t_e}\Bigr)^{t_e}\prod_{v\in V}x_v,
+\]
+so, since $Y_{uv}/t_e=t_e/(1-t_e)$,
+\[
+  \cp(p_Y)\ \ge\ \prod_{e\in E}\Bigl(\frac{t_e}{1-t_e}\Bigr)^{t_e}.
+\]
+Together with~\eqref{eq:reduce},
+\[
+  \per A\ \ge\ \frac12\Bigl(\frac49\Bigr)^{q-2}\prod_{e\in E}t_e^{t_e}(1-t_e)^{1-t_e}.
+\]
+The function $h(t)=t\log t+(1-t)\log(1-t)$ is convex on $(0,1)$, and the
+$3q$ numbers $t_e$ have mean $\frac13$, since $\sum_et_e=\sum_{u\in U}1=q$. By
+Jensen's inequality $\sum_eh(t_e)\ge3q\,h(\frac13)$, that is,
+\[
+  \prod_{e\in E}t_e^{t_e}(1-t_e)^{1-t_e}\ \ge\
+  \Bigl(\bigl(\tfrac13\bigr)^{1/3}\bigl(\tfrac23\bigr)^{2/3}\Bigr)^{3q}
+  =\frac{4^q}{27^q}.
+\]
+Hence $\per A\ge\frac12(\frac49)^{q-2}(\frac4{27})^q=2^{4q-5}/3^{5q-4}$, which
+is~\eqref{eq:main}, since $n=4q$.
+
+If some $t_e$ is $0$ or $1$, replace $t$ by $(1-\varepsilon)t+\varepsilon\cdot
+\frac13$. This is again a valid choice of parameters, because the constant
+$\frac13$ satisfies $\sum_{e\ni x}\frac13=1$ at every vertex of the cubic
+graph $H$, and it has $0<t_e<1$ for $0<\varepsilon\le1$. The bound holds for
+the corresponding matrices, and letting $\varepsilon\to0$ it holds for $A$,
+since the permanent is continuous.
+
+Finally let $H=K_{3,3}$ and $t_e=\frac13$ for all nine edges. Then
+$Y=\frac16J_3$, where $J_3$ is the all-ones matrix, so $\per Y=3!/6^3=\frac1{36}$
+and, by~\eqref{eq:reduce}, $\per A=(\frac23)^9\cdot\frac1{36}=128/3^{11}$,
+which is the right-hand side of~\eqref{eq:main} for $q=3$. \qed
+
+\section{Remarks}
+
+\begin{remark}[The reduction is needed]
+Inequality~\eqref{eq:gurvits} can be applied to $A$ directly, with
+$\cp(p_A)=1$ since $A$ is doubly stochastic~\cite[Proposition~1]{LaurentSchrijver}:
+$A$ has $q$ columns with three nonzero entries and $3q$ with two, and the best
+order puts the former first. This gives $\per A\ge\frac12(\frac49)^{q-2}2^{-3q}$, that is,
+$\rho_n(A)\ge(\frac89)^{q-2}$, which is below Foregger's bound for every
+$q\ge3$. The identity~\eqref{eq:reduce} removes the $3q$ columns of size two
+before the inequality is used.
+\end{remark}
+
+\begin{remark}[The rate alone]
+Every doubly stochastic matrix satisfies $\per A\ge\prod_{i,j}(1-a_{ij})^{1-a_{ij}}$;
+Gurvits~\cite{GurvitsBethe} derived this from Schrijver's permanental
+inequality~\cite{Schrijver}. On $H^{(3)}$ the right-hand side is
+$\prod_et_e^{t_e}(1-t_e)^{2(1-t_e)}$, and Jensen's inequality for the convex
+function $t\log t+2(1-t)\log(1-t)$ at mean $\frac13$ gives
+$\per A\ge2^{4q}/3^{5q}$, that is, $\rho_n(A)\ge\frac12(\frac{256}{243})^q$.
+This has the rate of~\eqref{eq:main} but a constant smaller by the factor
+$\frac{81}{32}$: it reaches Foregger's bound only for $q\ge14$, and it is never
+attained.
+\end{remark}
+
+\begin{remark}[Voorhoeve's bound]
+At the barycentre $t_e=\frac13$ of the face, \eqref{eq:expand} gives
+$\per A=(\frac23)^{3q}\,m(H)/6^q$, where $m(H)$ is the number of perfect
+matchings of $H$, and~\eqref{eq:main} becomes
+\[
+  m(H)\ \ge\ 6\Bigl(\frac43\Bigr)^{q-3}.
+\]
+This is Voorhoeve's lower bound for cubic bipartite graphs~\cite{Voorhoeve},
+whose growth rate $(\frac43)^q$ Schrijver extended to all regular bipartite
+graphs~\cite{Schrijver}; both follow from~\eqref{eq:gurvits}, as Laurent and
+Schrijver explain~\cite{LaurentSchrijver}. So Theorem~\ref{thm:main}
+extends Voorhoeve's inequality from the barycentre to the whole face. For the
+cube $Q_3$, with $m(Q_3)=9$, it is not attained, and in general equality at the
+barycentre requires $6(\frac43)^{q-3}$ to be an integer, which happens only for
+$q=3$ and $q=4$.
+\end{remark}
+
+\begin{remark}[Checks]
+The script \texttt{anc/verify.py} checks~\eqref{eq:reduce}, the bound at random
+interior and boundary points, and the equality case, in exact arithmetic and
+with a permanent routine blind to the structure of $H^{(3)}$, for $K_{3,3}$,
+$Q_3$, a cubic circulant graph on $10$ vertices and the Heawood graph; for
+$K_{3,3}$ and $Q_3$ it also checks Lemma~\ref{lem:face}(c).
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BrualdiRyser}
+R.~A. Brualdi and H.~J. Ryser, \emph{Combinatorial Matrix Theory}, Cambridge
+University Press, 1991.
+
+\bibitem{Foregger}
+T.~H. Foregger, On the minimum value of the permanent of a nearly decomposable
+doubly stochastic matrix, \emph{Linear Algebra Appl.} \textbf{32} (1980),
+75--85.
+
+\bibitem{Gurvits}
+L.~Gurvits, Van der Waerden/Schrijver--Valiant like conjectures and stable
+(aka hyperbolic) homogeneous polynomials: one theorem for all,
+\emph{Electron. J. Combin.} \textbf{15} (2008), \#R66.
+
+\bibitem{GurvitsBethe}
+L.~Gurvits, Unleashing the power of Schrijver's permanental inequality with
+the help of the Bethe approximation, preprint, 2011,
+\href{https://arxiv.org/abs/1106.2844}{arXiv:1106.2844}.
+
+\bibitem{LaurentSchrijver}
+M.~Laurent and A.~Schrijver, On Leonid Gurvits's proof for permanents,
+\emph{Amer. Math. Monthly} \textbf{117} (2010), 903--911.
+
+\bibitem{Lavi}
+Y.~Lavi, Foregger's conjecture on minimum permanents of nearly decomposable
+doubly stochastic matrices, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24208987}{doi:10.5281/zenodo.24208987}.
+
+\bibitem{Sparsity}
+T.~Maciejewski, Sparsity is not enough: Foregger's inequality fails for fully
+indecomposable matrices, preprint, 2026,
+\url{https://github.com/tommac/foregger-sparsity-counterexample}.
+
+\bibitem{Minc}
+H.~Minc, Nearly decomposable matrices, \emph{Linear Algebra Appl.} \textbf{5}
+(1972), 181--187.
+
+\bibitem{Schrijver}
+A.~Schrijver, Counting $1$-factors in regular bipartite graphs, \emph{J.
+Combin. Theory Ser. B} \textbf{72} (1998), 122--135.
+
+\bibitem{Voorhoeve}
+M.~Voorhoeve, A lower bound for the permanents of certain $(0,1)$-matrices,
+\emph{Indag. Math.} \textbf{41} (1979), 83--86.
+
+\end{thebibliography}
+
+\end{document}
